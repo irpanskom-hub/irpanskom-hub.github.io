@@ -1,4 +1,4 @@
-const CACHE_NAME = "irpan-biodata-v1";
+const CACHE_NAME = "irpan-biodata-v3";
 const PRECACHE_ASSETS = [
     "./",
     "./index.html",
@@ -9,6 +9,11 @@ const PRECACHE_ASSETS = [
     "./manifest.json",
     "./Irpan.png",
     "./Irpan.jpeg",
+    "./TK.jpeg",
+    "./SD.jpg",
+    "./SMP.jpg",
+    "./SMK.jpg",
+    "./KULIAH.jpg",
     "./icon-192.png",
     "./icon-512.png",
     "./icon-maskable-512.png"

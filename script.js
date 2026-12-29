@@ -410,7 +410,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 7. Efek angkat saat disentuh, diklik, atau diaktifkan lewat keyboard
     const liftTimers = new WeakMap();
-    const liftTargets = ".hamburger, .theme-toggle, .button, .skills li, .ul-navbar a";
+    const liftTargets = ".hamburger, .theme-toggle, .button, .skills li, .ul-navbar a, .edu-logo, .education li";
 
     function lift(element) {
         clearTimeout(liftTimers.get(element));
