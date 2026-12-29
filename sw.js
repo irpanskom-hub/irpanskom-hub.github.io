@@ -1,4 +1,4 @@
-const CACHE_NAME = "irpan-biodata-v3";
+const CACHE_NAME = "irpan-biodata-v4";
 const PRECACHE_ASSETS = [
     "./",
     "./index.html",
@@ -45,12 +45,20 @@ self.addEventListener("fetch", event => {
     // Hanya cache file lokal (jangan mengganggu embed Spotify, font, atau API eksternal)
     if (url.origin !== self.location.origin) return;
 
-    const isPage = request.mode === "navigate" || request.destination === "document";
+    const isFreshAsset =
+        request.mode === "navigate" ||
+        request.destination === "document" ||
+        request.destination === "style" ||
+        request.destination === "script" ||
+        url.pathname.endsWith(".html") ||
+        url.pathname.endsWith(".css") ||
+        url.pathname.endsWith(".js") ||
+        url.pathname.endsWith("manifest.json");
 
-    if (isPage) {
-        // Network-first untuk HTML agar update dari GitHub Pages selalu cepat tampil
+    if (isFreshAsset) {
+        // Network-first untuk HTML, CSS, JS & manifest agar setiap update langsung tampil
         event.respondWith(
-            fetch(request)
+            fetch(request, { cache: "no-store" })
                 .then(response => {
                     if (response && response.ok) {
                         const clone = response.clone();
@@ -58,12 +66,12 @@ self.addEventListener("fetch", event => {
                     }
                     return response;
                 })
-                .catch(() => caches.match(request).then(cached => cached || caches.match("./index.html")))
+                .catch(() => caches.match(request).then(cached => cached || (request.mode === "navigate" ? caches.match("./index.html") : undefined)))
         );
         return;
     }
 
-    // Cache-first dengan refresh latar belakang untuk CSS, JS, dan gambar lokal
+    // Cache-first dengan refresh latar belakang untuk gambar & ikon lokal
     event.respondWith(
         caches.match(request).then(cached => {
             const networkFetch = fetch(request)
