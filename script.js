@@ -243,6 +243,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const photoContainer = document.querySelector(".container-img");
     const photoFrame = document.querySelector(".photo-frame");
+    const scorpio3d = document.querySelector(".scorpio-3d");
     let glowTimer;
 
     if (photoContainer && photoFrame) {
@@ -259,6 +260,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 photoFrame.style.setProperty("--my", `${(yPct * 100).toFixed(1)}%`);
                 photoFrame.style.transform =
                     `perspective(850px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.04, 1.04, 1.04)`;
+                // Efek paralaks 3D halus pada kalajengking di belakang bingkai
+                if (scorpio3d) {
+                    const tx = (xPct - 0.5) * -18;
+                    const ty = (yPct - 0.5) * -14;
+                    scorpio3d.classList.add("tilting");
+                    scorpio3d.style.transform =
+                        `perspective(950px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateX(${(rotateX * 0.55).toFixed(2)}deg) rotateY(${(rotateY * 0.55).toFixed(2)}deg) scale(1.045)`;
+                }
             });
         };
 
@@ -268,6 +277,10 @@ document.addEventListener("DOMContentLoaded", () => {
             photoFrame.classList.remove("tilting");
             photoContainer.classList.remove("photo-lit");
             photoFrame.style.transform = "";
+            if (scorpio3d) {
+                scorpio3d.classList.remove("tilting");
+                scorpio3d.style.transform = "";
+            }
         };
 
         const handleTiltPoint = (clientX, clientY, holdAfter = false) => {
@@ -405,6 +418,92 @@ document.addEventListener("DOMContentLoaded", () => {
                     setTimeout(() => spotifyFrame?.classList.remove("switching"), 900);
                 }
             });
+        });
+    }
+
+    // 6d. Lightbox preview untuk sertifikat & penghargaan
+    const certButtons = document.querySelectorAll("[data-cert-img]");
+    if (certButtons.length > 0) {
+        const modal = document.createElement("div");
+        modal.className = "cert-modal";
+        modal.setAttribute("role", "dialog");
+        modal.setAttribute("aria-modal", "true");
+        modal.setAttribute("aria-hidden", "true");
+
+        const box = document.createElement("div");
+        box.className = "cert-modal-box";
+
+        const head = document.createElement("div");
+        head.className = "cert-modal-head";
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "cert-modal-title";
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "cert-modal-close";
+        closeBtn.setAttribute("aria-label", "Tutup pratinjau sertifikat");
+        closeBtn.textContent = "✕";
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "cert-modal-img-wrap";
+
+        const imgEl = document.createElement("img");
+        imgEl.className = "cert-modal-img";
+        imgEl.alt = "";
+
+        const foot = document.createElement("div");
+        foot.className = "cert-modal-foot";
+        const pdfLink = document.createElement("a");
+        pdfLink.className = "button secondary cert-modal-pdf";
+        pdfLink.target = "_blank";
+        pdfLink.rel = "noopener noreferrer";
+        pdfLink.innerHTML = '<i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Buka File PDF';
+        foot.appendChild(pdfLink);
+
+        head.append(titleEl, closeBtn);
+        imgWrap.appendChild(imgEl);
+        box.append(head, imgWrap, foot);
+        modal.appendChild(box);
+        document.body.appendChild(modal);
+
+        let lastTrigger = null;
+        const closeCertModal = () => {
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("menu-locked");
+            lastTrigger?.focus();
+        };
+
+        certButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                lastTrigger = btn;
+                const certTitle = btn.dataset.certTitle || "Sertifikat";
+                const certPdf = btn.dataset.certPdf || "";
+                titleEl.textContent = certTitle;
+                imgEl.src = btn.dataset.certImg;
+                imgEl.alt = certTitle;
+                if (certPdf) {
+                    pdfLink.href = certPdf;
+                    foot.hidden = false;
+                } else {
+                    foot.hidden = true;
+                }
+                modal.classList.add("open");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.classList.add("menu-locked");
+                closeBtn.focus();
+            });
+        });
+
+        closeBtn.addEventListener("click", closeCertModal);
+        modal.addEventListener("click", event => {
+            if (event.target === modal) closeCertModal();
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && modal.classList.contains("open")) {
+                closeCertModal();
+            }
         });
     }
 

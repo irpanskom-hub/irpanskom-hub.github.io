@@ -154,14 +154,128 @@ a:focus-visible, button:focus-visible {
     box-shadow: 0 8px 18px var(--shadow-dark);
 }
 .brand {
+    position: relative;
+    isolation: isolate;
     margin-right: auto;
+    display: inline-flex;
+    align-items: baseline;
+    padding: 4px 10px;
     font-family: var(--font-display);
     font-size: 1.55rem;
     font-weight: 800;
     text-decoration: none;
-    letter-spacing: -.04em;
+    letter-spacing: -.015em;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .22s ease;
 }
-.brand span { color: var(--accent); }
+.brand:active { transform: scale(.96); }
+/* Kalajengking 3D mini elegan di belakang teks Scorpio. */
+.brand-scorpio {
+    position: absolute;
+    left: 48%;
+    top: 50%;
+    z-index: 0;
+    width: 56px;
+    height: auto;
+    max-width: none;
+    transform: translate(-50%, -46%) rotate(-8deg);
+    opacity: .76;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter:
+        drop-shadow(0 2px 6px rgba(0, 0, 0, .55))
+        drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 42%, transparent));
+    animation: brandScorpioFloat 4.2s ease-in-out infinite;
+    transition: opacity .28s ease, filter .28s ease, transform .28s ease;
+}
+:root.light-mode .brand-scorpio {
+    opacity: .62;
+    filter:
+        drop-shadow(0 2px 5px rgba(18, 28, 42, .32))
+        drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 32%, transparent));
+}
+.brand-word {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: baseline;
+}
+.brand-char {
+    display: inline-block;
+    color: var(--text);
+    text-shadow: 0 2px 10px color-mix(in srgb, var(--bg) 82%, transparent);
+    will-change: transform, color;
+    animation: brandWave 2.8s ease-in-out infinite;
+    animation-delay: calc(var(--i, 0) * 0.12s);
+}
+.brand-dot {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-left: 1px;
+    color: var(--accent);
+    transform-origin: center bottom;
+    will-change: transform, text-shadow;
+    animation: brandDotBounce 2.8s ease-in-out infinite;
+    animation-delay: 0.88s;
+}
+@keyframes brandScorpioFloat {
+    0%, 100% { transform: translate(-50%, -46%) rotate(-8deg) scale(1); }
+    50% { transform: translate(-50%, -52%) rotate(-4deg) scale(1.06); }
+}
+@keyframes brandWave {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        color: var(--text);
+        text-shadow: 0 2px 10px color-mix(in srgb, var(--bg) 82%, transparent);
+    }
+    24% {
+        transform: translateY(-4px) scale(1.06);
+        color: var(--accent);
+        text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+    48% {
+        transform: translateY(0) scale(1);
+        color: var(--text);
+        text-shadow: 0 2px 10px color-mix(in srgb, var(--bg) 82%, transparent);
+    }
+}
+@keyframes brandDotBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        text-shadow: 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    22% {
+        transform: translateY(-6px) scale(1.32);
+        text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 85%, transparent);
+    }
+    44% {
+        transform: translateY(0) scale(.94);
+    }
+    56% {
+        transform: translateY(-2px) scale(1.1);
+    }
+    70% {
+        transform: translateY(0) scale(1);
+    }
+}
+@media (hover: hover) and (pointer: fine) {
+    .brand:hover { transform: translateY(-1px); }
+    .brand:hover .brand-scorpio {
+        opacity: 1;
+        filter:
+            drop-shadow(0 3px 10px rgba(0, 0, 0, .6))
+            drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 75%, transparent));
+    }
+    .brand:hover .brand-char {
+        animation-duration: 1.5s;
+    }
+    .brand:hover .brand-dot {
+        animation-duration: 1.5s;
+        text-shadow: 0 0 16px var(--accent);
+    }
+}
 .highlight-name {
     color: var(--accent);
     background: linear-gradient(125deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 70%, var(--text)) 100%);
@@ -530,17 +644,96 @@ h3 {
     isolation: isolate;
     display: flex;
     justify-content: center;
-    perspective: 1000px;
+    align-items: center;
+    padding: 36px 56px 118px 46px;
+    perspective: 1100px;
 }
+/* Panggung Kalajengking 3D obsidian metalik di belakang bingkai foto */
+.scorpio-stage {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    z-index: 1;
+    transform-style: preserve-3d;
+}
+/* Cincin energi tipis berputar di belakang kalajengking */
+.scorpio-ring {
+    position: absolute;
+    width: min(100%, 420px);
+    aspect-ratio: 1;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    border-radius: 50%;
+    border: 1px dashed color-mix(in srgb, var(--accent) 34%, transparent);
+    box-shadow: 0 0 42px color-mix(in srgb, var(--accent) 12%, transparent);
+    animation: scorpioRingSpin 26s linear infinite;
+}
+.scorpio-3d {
+    position: relative;
+    display: block;
+    width: min(100%, 465px);
+    max-width: none;
+    height: auto;
+    margin-top: 28px;
+    margin-left: 16px;
+    object-fit: contain;
+    transform-origin: 50% 52%;
+    filter:
+        drop-shadow(0 18px 28px rgba(0, 0, 0, .55))
+        drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 32%, transparent));
+    animation: scorpioFloat 5.2s ease-in-out infinite;
+    transition: transform .48s cubic-bezier(.22, 1, .36, 1), filter .35s ease;
+    will-change: transform, filter;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+:root.light-mode .scorpio-3d {
+    filter:
+        drop-shadow(0 14px 24px rgba(18, 28, 42, .30))
+        drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 26%, transparent));
+}
+.scorpio-3d.tilting {
+    animation: none;
+    transition: transform .1s linear, filter .25s ease;
+}
+.container-img.photo-lit .scorpio-3d,
+.container-img.photo-glow .scorpio-3d {
+    filter:
+        drop-shadow(0 22px 34px rgba(0, 0, 0, .62))
+        drop-shadow(0 0 26px color-mix(in srgb, var(--accent) 62%, transparent));
+}
+:root.light-mode .container-img.photo-lit .scorpio-3d,
+:root.light-mode .container-img.photo-glow .scorpio-3d {
+    filter:
+        drop-shadow(0 18px 30px rgba(18, 28, 42, .38))
+        drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 48%, transparent));
+}
+.container-img.photo-lit .scorpio-ring,
+.container-img.photo-glow .scorpio-ring {
+    border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+    animation-duration: 12s;
+}
+@keyframes scorpioFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-7px) scale(1.015); }
+}
+@keyframes scorpioRingSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
 /* Aura cahaya lembut di belakang bingkai (mengikuti warna aksen aktif) */
 .container-img::before {
     content: "";
     position: absolute;
-    inset: 4% 8%;
+    inset: 6% 10%;
     border-radius: 42px;
     background: radial-gradient(circle, var(--accent) 0%, transparent 72%);
     filter: blur(42px);
-    opacity: .12;
+    opacity: .14;
     transform: scale(.92);
     transition: opacity .4s ease, transform .4s ease;
     pointer-events: none;
@@ -559,6 +752,7 @@ h3 {
     --mx: 50%;
     --my: 50%;
     position: relative;
+    z-index: 2;
     width: min(100%, 340px);
     padding: 12px;
     border: 1px solid var(--edge);
@@ -700,13 +894,13 @@ h3 {
     min-width: 0;
 }
 .edu-logo {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    padding: 4px;
-    border-radius: 14px;
+    padding: 3px;
+    border-radius: 15px;
     background: #ffffff;
     border: 1.5px solid var(--edge);
     box-shadow: var(--neu-out-sm);
@@ -719,6 +913,8 @@ h3 {
     display: block;
     width: 100%;
     height: 100%;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
     transition: transform .28s cubic-bezier(.22, 1, .36, 1);
 }
@@ -817,6 +1013,194 @@ h3 {
     font-weight: 600;
     box-shadow: var(--neu-out-sm);
 }
+
+/* Sertifikat & Penghargaan */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+.cert-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 12px;
+    border-radius: 22px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    box-shadow: var(--neu-out-sm);
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1), border-color .25s ease, box-shadow .25s ease;
+}
+.cert-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 6px;
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--neu-in-sm);
+    overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.cert-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 11px;
+    background: #ffffff;
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.cert-thumb:active img {
+    transform: scale(.98);
+}
+.cert-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+    padding: 14px 4px 4px;
+}
+.cert-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.cert-year,
+.cert-role {
+    padding: 3px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    font-size: .76rem;
+    font-weight: 700;
+    box-shadow: var(--neu-in-sm);
+}
+.cert-year { color: var(--accent); }
+.cert-role { color: var(--muted); }
+.cert-card h3 {
+    margin: 2px 0 0;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--text);
+}
+.cert-issuer {
+    font-size: .88rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+.cert-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+.cert-btn {
+    flex: 1;
+    padding: 9px 14px;
+    font-size: .88rem;
+}
+.cert-pdf {
+    padding: 9px 14px;
+    font-size: .88rem;
+}
+.cert-pdf .fa-file-pdf { color: #e05a5a; }
+
+/* Modal Preview Sertifikat (Lightbox) */
+.cert-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    background: rgba(8, 11, 16, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+:root.light-mode .cert-modal {
+    background: rgba(24, 32, 44, 0.52);
+}
+.cert-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.cert-modal-box {
+    position: relative;
+    width: min(860px, 100%);
+    max-height: 92vh;
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 26px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    transform: translateY(12px) scale(.97);
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.cert-modal.open .cert-modal-box {
+    transform: translateY(0) scale(1);
+}
+.cert-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.cert-modal-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+}
+.cert-modal-close {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: var(--neu-out-sm);
+    -webkit-tap-highlight-color: transparent;
+}
+.cert-modal-close:active {
+    box-shadow: var(--neu-in-sm);
+    transform: scale(.94);
+    color: var(--accent);
+}
+.cert-modal-img-wrap {
+    border-radius: 18px;
+    padding: 8px;
+    background: var(--surface);
+    box-shadow: var(--neu-in-sm);
+    overflow: auto;
+    max-height: calc(92vh - 165px);
+}
+.cert-modal-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: contain;
+    background: #ffffff;
+}
+.cert-modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.cert-modal-foot[hidden] { display: none; }
+.cert-modal-pdf .fa-file-pdf { color: #e05a5a; }
 
 /* Form kirim pesan WhatsApp (Neumorphic inset input) */
 .wa-form {
@@ -923,6 +1307,14 @@ body.menu-locked {
     .education li:hover .edu-logo img,
     .edu-logo:hover img {
         transform: scale(1.06);
+    }
+    .cert-card:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        box-shadow: var(--neu-out-hover);
+    }
+    .cert-card:hover .cert-thumb img {
+        transform: scale(1.03);
     }
     .spotify-open:hover {
         transform: translateY(-2px);
@@ -1143,10 +1535,12 @@ body.menu-locked {
     .spotify-card { padding: 18px; border-radius: 24px; }
     .spotify-open { width: 100%; justify-content: center; }
     .spotify-frame { padding: 6px; border-radius: 18px; }
-    .container-img { grid-row: 1; }
-    .photo-frame { width: min(68vw, 270px); }
+    .container-img { grid-row: 1; padding: 22px 26px 96px 18px; }
+    .scorpio-ring { width: min(88vw, 310px); top: 44%; }
+    .scorpio-3d { width: min(94vw, 360px); margin-top: 24px; margin-left: 10px; }
+    .photo-frame { width: min(56vw, 224px); }
     .education li { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .education .edu-year { margin-left: 60px; }
+    .education .edu-year { margin-left: 66px; }
     .contact { width: calc(100% - 32px); padding: 32px 0 56px; }
     .contact .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .contact .actions .button {
