@@ -1,0 +1,418 @@
+document.addEventListener("DOMContentLoaded", () => {
+    const root = document.documentElement;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const navbar = document.querySelector(".container-navbar");
+    const menuButton = document.getElementById("hamburger");
+    const menu = document.getElementById("ul-navbar");
+
+    // 1. Navigasi mobile (Slide Drawer dari kanan)
+    const mobileQuery = window.matchMedia("(max-width: 700px)");
+    const backdrop = document.createElement("div");
+    backdrop.className = "nav-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.appendChild(backdrop);
+
+    // Header kecil + tombol tutup di dalam drawer (tampil khusus mobile)
+    if (menu) {
+        const drawerHead = document.createElement("li");
+        drawerHead.className = "drawer-head";
+
+        const drawerTitle = document.createElement("span");
+        drawerTitle.className = "drawer-title";
+        drawerTitle.textContent = "MENU";
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "drawer-close";
+        closeBtn.setAttribute("aria-label", "Tutup menu");
+        closeBtn.textContent = "✕";
+        closeBtn.addEventListener("click", () => {
+            closeMenu();
+            menuButton?.focus();
+        });
+
+        drawerHead.append(drawerTitle, closeBtn);
+        menu.prepend(drawerHead);
+    }
+
+    function setMenuOpen(open) {
+        if (!menu) return;
+        menu.classList.toggle("open", open);
+        navbar?.classList.toggle("menu-open", open);
+        backdrop.classList.toggle("open", open);
+        document.body.classList.toggle("menu-locked", open);
+        menuButton?.setAttribute("aria-expanded", String(open));
+        menuButton?.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+    }
+
+    function closeMenu() {
+        setMenuOpen(false);
+    }
+
+    menuButton?.addEventListener("click", () => {
+        if (!menu) return;
+        setMenuOpen(!menu.classList.contains("open"));
+    });
+
+    backdrop.addEventListener("click", closeMenu);
+    menu?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menu?.classList.contains("open")) {
+            closeMenu();
+            menuButton?.focus();
+        }
+    });
+    window.matchMedia("(min-width: 701px)").addEventListener("change", event => {
+        if (event.matches) closeMenu();
+    });
+
+    // 2. Tema gelap dan terang (menggunakan class di <html> agar tidak berkedip)
+    const themeButton = document.querySelector(".theme-toggle");
+    const THEME_KEY = "irpan-theme";
+
+    function applyTheme(theme) {
+        const light = theme === "light";
+        root.classList.toggle("light-mode", light);
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute("content", light ? "#e6ebf2" : "#141820");
+        if (themeButton) {
+            themeButton.textContent = light ? "☾" : "☀";
+            themeButton.setAttribute("aria-label", light ? "Aktifkan mode gelap" : "Aktifkan mode terang");
+            themeButton.title = light ? "Mode gelap" : "Mode terang";
+        }
+    }
+
+    let savedTheme = "dark";
+    try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch {}
+    applyTheme(savedTheme);
+
+    themeButton?.addEventListener("click", () => {
+        const nextTheme = root.classList.contains("light-mode") ? "dark" : "light";
+        applyTheme(nextTheme);
+        try { localStorage.setItem(THEME_KEY, nextTheme); } catch {}
+    });
+
+    // 2b. Pilihan warna aksen (Sage / Ocean / Amber), tersimpan di localStorage
+    const ACCENT_KEY = "irpan-accent";
+    const ACCENTS = [
+        { id: "sage", label: "Hijau Sage" },
+        { id: "ocean", label: "Biru Ocean" },
+        { id: "amber", label: "Emas Hangat" }
+    ];
+
+    function applyAccent(accentId, buttons = []) {
+        const valid = ACCENTS.some(item => item.id === accentId) ? accentId : "sage";
+        root.dataset.accent = valid;
+        buttons.forEach(btn => {
+            const active = btn.dataset.accentChoice === valid;
+            btn.setAttribute("aria-pressed", String(active));
+            btn.classList.toggle("active", active);
+        });
+    }
+
+    if (navbar && themeButton) {
+        const picker = document.createElement("div");
+        picker.className = "accent-picker";
+        picker.setAttribute("role", "group");
+        picker.setAttribute("aria-label", "Pilih warna aksen");
+
+        const swatchButtons = ACCENTS.map(item => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = `accent-dot accent-${item.id}`;
+            btn.dataset.accentChoice = item.id;
+            btn.setAttribute("aria-label", `Aksen ${item.label}`);
+            btn.title = item.label;
+            btn.addEventListener("click", () => {
+                applyAccent(item.id, swatchButtons);
+                try { localStorage.setItem(ACCENT_KEY, item.id); } catch {}
+            });
+            picker.appendChild(btn);
+            return btn;
+        });
+
+        const drawerAccentItem = menu ? document.createElement("li") : null;
+        if (drawerAccentItem && menu) {
+            drawerAccentItem.className = "drawer-accent";
+            const accentLabel = document.createElement("span");
+            accentLabel.className = "drawer-accent-label";
+            accentLabel.textContent = "Warna Aksen";
+            drawerAccentItem.appendChild(accentLabel);
+            menu.appendChild(drawerAccentItem);
+        }
+
+        const placeAccentPicker = () => {
+            if (mobileQuery.matches && drawerAccentItem) {
+                drawerAccentItem.appendChild(picker);
+            } else {
+                navbar.insertBefore(picker, themeButton);
+            }
+        };
+
+        placeAccentPicker();
+        mobileQuery.addEventListener("change", placeAccentPicker);
+
+        let savedAccent = "sage";
+        try { savedAccent = localStorage.getItem(ACCENT_KEY) || "sage"; } catch {}
+        applyAccent(savedAccent, swatchButtons);
+    }
+
+    // 2c. Scroll Progress Bar & tombol Back to Top
+    let progressBar = null;
+    if (navbar) {
+        progressBar = document.createElement("div");
+        progressBar.className = "scroll-progress";
+        progressBar.setAttribute("aria-hidden", "true");
+        navbar.appendChild(progressBar);
+    }
+
+    const backToTop = document.createElement("button");
+    backToTop.type = "button";
+    backToTop.className = "back-to-top";
+    backToTop.setAttribute("aria-label", "Kembali ke atas");
+    backToTop.title = "Kembali ke atas";
+    backToTop.textContent = "↑";
+    document.body.appendChild(backToTop);
+
+    backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: motion.matches ? "auto" : "smooth" });
+    });
+
+    function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressBar) {
+            const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+            progressBar.style.width = `${pct.toFixed(2)}%`;
+        }
+        backToTop.classList.toggle("show", scrollTop > 260);
+    }
+
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    window.addEventListener("resize", updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    // 3. Animasi halaman, efek ketik, dan reveal saat scroll
+    if (!motion.matches) {
+        document.querySelectorAll(".page").forEach(page => page.classList.add("enter"));
+
+        const subtitle = document.querySelector(".h3-navbar1");
+        if (subtitle) {
+            const fullText = subtitle.textContent.trim();
+            const visual = document.createElement("span");
+            visual.setAttribute("aria-hidden", "true");
+            const accessible = document.createElement("span");
+            accessible.className = "sr-only";
+            accessible.textContent = fullText;
+            subtitle.replaceChildren(accessible, visual);
+            subtitle.classList.add("typing");
+
+            let index = 0;
+            function typeNext() {
+                visual.textContent = fullText.slice(0, ++index);
+                if (index < fullText.length) setTimeout(typeNext, 45);
+                else subtitle.classList.remove("typing");
+            }
+            setTimeout(typeNext, 650);
+        }
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll("[data-reveal]").forEach(card => {
+                card.classList.add("reveal-ready");
+                observer.observe(card);
+            });
+        }
+    }
+
+    // 4. Foto profil fallback, efek cahaya & 3D Tilt Card saat disentuh/diklik/hover
+    const photo = document.querySelector(".img-content");
+    if (photo) {
+        const hideMissingPhoto = () => { photo.hidden = true; };
+        photo.addEventListener("error", hideMissingPhoto);
+        if (photo.complete && photo.naturalWidth === 0) hideMissingPhoto();
+    }
+
+    const photoContainer = document.querySelector(".container-img");
+    const photoFrame = document.querySelector(".photo-frame");
+    let glowTimer;
+
+    if (photoContainer && photoFrame) {
+        let tiltRaf = null;
+        let tiltHoldTimer = null;
+        const MAX_TILT = 15; // derajat kemiringan 3D
+
+        const applyTilt = (rotateX, rotateY, xPct, yPct) => {
+            if (tiltRaf) cancelAnimationFrame(tiltRaf);
+            tiltRaf = requestAnimationFrame(() => {
+                photoFrame.classList.add("tilting");
+                photoContainer.classList.add("photo-lit");
+                photoFrame.style.setProperty("--mx", `${(xPct * 100).toFixed(1)}%`);
+                photoFrame.style.setProperty("--my", `${(yPct * 100).toFixed(1)}%`);
+                photoFrame.style.transform =
+                    `perspective(850px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.04, 1.04, 1.04)`;
+            });
+        };
+
+        const resetTilt = () => {
+            clearTimeout(tiltHoldTimer);
+            if (tiltRaf) cancelAnimationFrame(tiltRaf);
+            photoFrame.classList.remove("tilting");
+            photoContainer.classList.remove("photo-lit");
+            photoFrame.style.transform = "";
+        };
+
+        const handleTiltPoint = (clientX, clientY, holdAfter = false) => {
+            const rect = photoFrame.getBoundingClientRect();
+            const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+            const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+            let rotateY = (x - 0.5) * MAX_TILT * 2;
+            let rotateX = (0.5 - y) * MAX_TILT * 2;
+
+            // Kalau diklik/disentuh tepat di tengah, tetap beri sedikit gerak miring agar terasa hidup
+            if (holdAfter && Math.abs(rotateX) < 4 && Math.abs(rotateY) < 4) {
+                rotateX = 7;
+                rotateY = -9;
+            }
+
+            applyTilt(rotateX, rotateY, x, y);
+
+            if (holdAfter) {
+                clearTimeout(tiltHoldTimer);
+                tiltHoldTimer = setTimeout(resetTilt, 550);
+            }
+        };
+
+        photoFrame.addEventListener("pointermove", event => {
+            if (event.pointerType === "mouse" || event.buttons > 0) {
+                clearTimeout(tiltHoldTimer);
+                handleTiltPoint(event.clientX, event.clientY, false);
+            }
+        });
+        photoFrame.addEventListener("pointerleave", resetTilt);
+        photoFrame.addEventListener("pointercancel", resetTilt);
+        photoFrame.addEventListener("pointerdown", event => {
+            clearTimeout(glowTimer);
+            photoContainer.classList.add("photo-glow");
+            glowTimer = setTimeout(() => photoContainer.classList.remove("photo-glow"), 700);
+            handleTiltPoint(event.clientX, event.clientY, true);
+        });
+        // Fallback mouse klasik jika browser tertentu tidak memicu pointermove dengan baik
+        photoFrame.addEventListener("mousemove", event => {
+            clearTimeout(tiltHoldTimer);
+            handleTiltPoint(event.clientX, event.clientY, false);
+        });
+        photoFrame.addEventListener("mouseleave", resetTilt);
+    }
+
+    // 4b. Latar belakang bergerak halus (sesuai tema Neumorphism)
+    if (!document.querySelector(".bg-motion")) {
+        const bgLayer = document.createElement("div");
+        bgLayer.className = "bg-motion";
+        bgLayer.setAttribute("aria-hidden", "true");
+        for (let i = 1; i <= 4; i++) {
+            const shape = document.createElement("span");
+            shape.className = `bg-shape bg-shape-${i}`;
+            bgLayer.appendChild(shape);
+        }
+        document.body.prepend(bgLayer);
+    }
+
+    // 5. Salam otomatis sesuai jam (halaman Home)
+    const greeting = document.getElementById("greeting");
+    if (greeting) {
+        const hour = new Date().getHours();
+        let text = "SELAMAT MALAM";
+        if (hour >= 4 && hour < 11) text = "SELAMAT PAGI";
+        else if (hour >= 11 && hour < 15) text = "SELAMAT SIANG";
+        else if (hour >= 15 && hour < 18) text = "SELAMAT SORE";
+        greeting.textContent = text;
+    }
+
+    // 6. Form kirim pesan langsung ke WhatsApp (halaman Contact)
+    const waForm = document.getElementById("wa-form");
+    if (waForm) {
+        const nameInput = document.getElementById("sender-name");
+        const messageInput = document.getElementById("sender-message");
+        const statusText = document.getElementById("form-status");
+        const WA_NUMBER = "6282250833018";
+
+        waForm.addEventListener("submit", event => {
+            event.preventDefault();
+            const sender = nameInput?.value.trim() || "";
+            const message = messageInput?.value.trim() || "";
+
+            if (!sender || !message) {
+                if (statusText) statusText.textContent = "Mohon isi nama dan pesan terlebih dahulu.";
+                if (!sender) nameInput?.focus();
+                else messageInput?.focus();
+                return;
+            }
+
+            const fullMessage = `Halo Irpan, saya ${sender}.\n\n${message}`;
+            const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(fullMessage)}`;
+            if (statusText) statusText.textContent = "Membuka WhatsApp...";
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        });
+    }
+
+    // 6b. Tahun copyright otomatis di footer
+    const currentYear = String(new Date().getFullYear());
+    document.querySelectorAll(".current-year").forEach(el => {
+        el.textContent = currentYear;
+    });
+
+    // 7. Efek angkat saat disentuh, diklik, atau diaktifkan lewat keyboard
+    const liftTimers = new WeakMap();
+    const liftTargets = ".hamburger, .theme-toggle, .button, .skills li, .ul-navbar a";
+
+    function lift(element) {
+        clearTimeout(liftTimers.get(element));
+        element.classList.add("tap-lift-active");
+        liftTimers.set(element, setTimeout(() => element.classList.remove("tap-lift-active"), 500));
+    }
+
+    document.addEventListener("pointerdown", event => {
+        const element = event.target.closest(liftTargets);
+        if (element) lift(element);
+
+        // Gelombang sentuhan tombol kontak tanpa memblokir target="_blank"
+        const contactLink = event.target.closest(".contact .actions a.button");
+        if (contactLink && !motion.matches) {
+            contactLink.classList.remove("contact-wave");
+            void contactLink.offsetWidth;
+            contactLink.classList.add("contact-wave");
+        }
+
+        // Efek cahaya pinggir kartu Contact
+        const card = event.target.closest(".contact .card");
+        if (card && !motion.matches) {
+            card.classList.remove("card-glow");
+            void card.offsetWidth;
+            card.classList.add("card-glow");
+        }
+    });
+
+    document.addEventListener("click", event => {
+        if (event.detail !== 0) return;
+        const element = event.target.closest(liftTargets);
+        if (element) lift(element);
+    });
+
+    document.addEventListener("animationend", event => {
+        if (event.animationName === "cardEdgeGlow") {
+            event.target.classList.remove("card-glow");
+        }
+        if (event.animationName === "contactWave") {
+            event.target.classList.remove("contact-wave");
+        }
+    });
+});

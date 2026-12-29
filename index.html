@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biodata dan profil pribadi Irpan, mahasiswa Teknologi Informasi di IAHN Tampung Penyang.">
+  <meta name="theme-color" content="#141820">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://irpanskom-hub.github.io/">
+  <meta property="og:title" content="Irpan | Biodata &amp; Portofolio Pribadi">
+  <meta property="og:description" content="Profil pribadi, kemampuan dasar pemrograman, proyek latihan, dan kontak Irpan.">
+  <meta property="og:image" content="https://irpanskom-hub.github.io/Irpan.jpeg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141820'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Plus Jakarta Sans,Segoe UI,Arial,sans-serif' font-size='34' font-weight='800' fill='%238fd6a4'%3EI.%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <title>Home | Biodata Irpan</title>
+  <script>
+    try {
+      if (localStorage.getItem("irpan-theme") === "light") {
+        document.documentElement.classList.add("light-mode");
+      }
+      const savedAccent = localStorage.getItem("irpan-accent");
+      if (savedAccent && ["sage", "ocean", "amber"].includes(savedAccent)) {
+        document.documentElement.dataset.accent = savedAccent;
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="container-navbar">
+    <a class="brand" href="index.html">BIODATA<span>.</span></a>
+    <nav aria-label="Navigasi utama">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu" aria-controls="ul-navbar" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="ul-navbar" id="ul-navbar">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Aktifkan mode terang">☀</button>
+  </header>
+
+  <main class="home-content page">
+    <section class="container-perkenalan">
+      <p class="eyebrow" id="greeting">SELAMAT DATANG</p>
+      <h1>Hi, I'm <span class="highlight-name">Irpan</span></h1>
+      <p class="h3-navbar1">I'm a student at IAHN University</p>
+      <p class="intro">
+        Saya memiliki semangat tinggi dalam mempelajari teknologi dan terus berkontribusi dalam dunia digital yang terus berkembang. Saya percaya bahwa setiap proses belajar adalah langkah menuju masa depan yang lebih baik.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="about.html">Tentang Saya <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="contact.html">Hubungi Saya</a>
+      </div>
+    </section>
+
+    <div class="container-img">
+      <div class="photo-frame">
+        <div class="photo-placeholder" aria-hidden="true">I</div>
+        <img src="Irpan.png" alt="Foto Irpan" class="img-content">
+      </div>
+    </div>
+  </main>
+
+  <footer>© <span class="current-year">2026</span> Irpan · Biodata Pribadi</footer>
+</body>
+</html>

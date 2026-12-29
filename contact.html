@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hubungi Irpan melalui WhatsApp, Facebook, Instagram, atau Email.">
+  <meta name="theme-color" content="#141820">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://irpanskom-hub.github.io/contact.html">
+  <meta property="og:title" content="Contact | Biodata Irpan">
+  <meta property="og:description" content="Hubungi Irpan melalui WhatsApp, Facebook, Instagram, Email, atau kirim pesan langsung.">
+  <meta property="og:image" content="https://irpanskom-hub.github.io/Irpan.jpeg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141820'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Plus Jakarta Sans,Segoe UI,Arial,sans-serif' font-size='34' font-weight='800' fill='%238fd6a4'%3EI.%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <title>Contact | Biodata Irpan</title>
+  <script>
+    try {
+      if (localStorage.getItem("irpan-theme") === "light") {
+        document.documentElement.classList.add("light-mode");
+      }
+      const savedAccent = localStorage.getItem("irpan-accent");
+      if (savedAccent && ["sage", "ocean", "amber"].includes(savedAccent)) {
+        document.documentElement.dataset.accent = savedAccent;
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="container-navbar">
+    <a class="brand" href="index.html">BIODATA<span>.</span></a>
+    <nav aria-label="Navigasi utama">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu" aria-controls="ul-navbar" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="ul-navbar" id="ul-navbar">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Aktifkan mode terang">☀</button>
+  </header>
+
+  <main class="page contact">
+    <p class="eyebrow">KONTAK</p>
+    <h1>Yuk, <span class="highlight-name">ngobrol bareng!</span></h1>
+
+    <section class="card" data-reveal>
+      <p>
+        Saya selalu terbuka untuk menyapa, berdiskusi mengenai teknologi, berbagi ide kreatif, maupun menjalin kolaborasi yang positif. Silakan hubungi saya melalui kontak berikut.
+      </p>
+
+      <div class="actions">
+        <a class="button secondary" href="https://wa.me/6282250833018" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          WhatsApp
+        </a>
+
+        <a class="button secondary" href="https://facebook.com/OmPan" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+          Facebook
+        </a>
+
+        <a class="button secondary" href="https://instagram.com/irpann_ptr" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          Instagram
+        </a>
+
+        <a class="button secondary email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=irpanskom@gmail.com" target="_blank" rel="noopener noreferrer">
+          <img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/gmail.svg" alt="" class="gmail-icon">
+          Email
+        </a>
+      </div>
+    </section>
+
+    <section class="card" data-reveal>
+      <h2>Kirim Pesan ke WhatsApp</h2>
+      <p class="section-desc">
+        Tulis nama dan pesanmu di bawah ini. Saat dikirim, WhatsApp akan terbuka otomatis dengan pesan yang sudah rapi.
+      </p>
+
+      <form class="wa-form" id="wa-form" novalidate>
+        <div class="form-group">
+          <label for="sender-name">Nama</label>
+          <input class="neu-input" id="sender-name" name="name" type="text" placeholder="Contoh: Budi" autocomplete="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="sender-message">Pesan</label>
+          <textarea class="neu-input" id="sender-message" name="message" rows="4" placeholder="Halo Irpan, saya ingin bertanya atau berdiskusi tentang..." required></textarea>
+        </div>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+        <button class="button primary wa-submit" type="submit">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          Kirim via WhatsApp
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer>© <span class="current-year">2026</span> Irpan · Biodata Pribadi</footer>
+</body>
+</html>
