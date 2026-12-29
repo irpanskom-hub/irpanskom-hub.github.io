@@ -288,13 +288,163 @@ a:focus-visible, button:focus-visible {
    4. KONTEN & JUDUL
    ============================================================ */
 .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; flex: 1; }
+.home-page { padding-bottom: 64px; }
 .home-content {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
     align-items: center;
     gap: clamp(28px, 6vw, 90px);
-    padding: 64px 0;
-    min-height: 74vh;
+    padding: 56px 0 40px;
+    min-height: 68vh;
+}
+
+/* ============================================================
+   4b. KARTU SPOTIFY PODCAST (Neumorphism Modern)
+   ============================================================ */
+.spotify-card {
+    margin-top: 8px;
+    padding: clamp(20px, 3vw, 28px);
+    border-radius: 28px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    box-shadow: var(--neu-out);
+    transition: transform .3s ease, box-shadow .3s ease, opacity .55s ease;
+}
+.spotify-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+.spotify-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.spotify-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    color: #1db954;
+    box-shadow: var(--neu-in-sm);
+}
+.spotify-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.spotify-eyebrow {
+    font-family: var(--font-display);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: var(--accent);
+}
+.spotify-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+}
+.eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 16px;
+    margin-left: 4px;
+}
+.eq-bars span {
+    width: 3px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    opacity: .85;
+    animation: eqWave 1.2s ease-in-out infinite;
+}
+.eq-bars span:nth-child(2) { animation-delay: .2s; height: 12px; }
+.eq-bars span:nth-child(3) { animation-delay: .45s; height: 8px; }
+.eq-bars span:nth-child(4) { animation-delay: .15s; height: 14px; }
+@keyframes eqWave {
+    0%, 100% { transform: scaleY(.4); opacity: .6; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+.spotify-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: .84rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--neu-out-sm);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .22s ease, color .22s ease, box-shadow .22s ease;
+}
+.spotify-open:active {
+    box-shadow: var(--neu-in-sm);
+    transform: scale(.96);
+    color: var(--accent);
+}
+.spotify-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.spotify-tab {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: .84rem;
+    font-weight: 600;
+    box-shadow: var(--neu-out-sm);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .22s ease, color .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.spotify-tab.active {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: var(--neu-in-sm);
+}
+.spotify-tab:active {
+    box-shadow: var(--neu-in-sm);
+    transform: scale(.96);
+}
+.spotify-frame {
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    box-shadow: var(--neu-in-sm);
+    overflow: hidden;
+    transition: opacity .22s ease;
+}
+.spotify-frame.switching {
+    opacity: .35;
+}
+.spotify-frame iframe {
+    display: block;
+    width: 100%;
+    height: 152px;
+    border: 0;
+    border-radius: 14px;
 }
 .eyebrow {
     font-family: var(--font-display);
@@ -693,9 +843,19 @@ body.menu-locked {
 .contact .card.card-glow { animation: cardNeuPulse .8s ease-out; }
 
 @media (hover: hover) and (pointer: fine) {
-    .card:hover {
+    .card:hover, .spotify-card:hover {
         transform: translateY(-3px);
         box-shadow: var(--neu-out-hover);
+    }
+    .spotify-open:hover {
+        transform: translateY(-2px);
+        color: var(--accent);
+        box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+    }
+    .spotify-tab:not(.active):hover {
+        transform: translateY(-2px);
+        color: var(--text);
+        box-shadow: 7px 7px 16px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
     }
     .secondary:hover, .theme-toggle:hover, .hamburger:hover, .ul-navbar a:hover, .skills li:hover {
         transform: translateY(-2px);
@@ -901,7 +1061,11 @@ body.menu-locked {
     .back-to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
     .ul-navbar li { width: 100%; }
     .ul-navbar a { text-align: left; padding: 12px 18px; }
-    .home-content { grid-template-columns: 1fr; padding: 36px 0; }
+    .home-page { padding-bottom: 48px; }
+    .home-content { grid-template-columns: 1fr; padding: 32px 0 28px; }
+    .spotify-card { padding: 18px; border-radius: 24px; }
+    .spotify-open { width: 100%; justify-content: center; }
+    .spotify-frame { padding: 6px; border-radius: 18px; }
     .container-img { grid-row: 1; }
     .photo-frame { width: min(68vw, 270px); }
     .education li { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -921,7 +1085,7 @@ body.menu-locked {
    11. PREFERENSI PENGURANGAN ANIMASI
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-    .bg-shape {
+    .bg-shape, .eq-bars span {
         animation: none !important;
     }
     .enter, .reveal-ready {

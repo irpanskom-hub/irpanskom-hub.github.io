@@ -47,26 +47,88 @@
     <button class="theme-toggle" type="button" aria-label="Aktifkan mode terang">☀</button>
   </header>
 
-  <main class="home-content page">
-    <section class="container-perkenalan">
-      <p class="eyebrow" id="greeting">SELAMAT DATANG</p>
-      <h1>Hi, I'm <span class="highlight-name">Irpan</span></h1>
-      <p class="h3-navbar1">I'm a student at IAHN University</p>
-      <p class="intro">
-        Saya memiliki semangat tinggi dalam mempelajari teknologi dan terus berkontribusi dalam dunia digital yang terus berkembang. Saya percaya bahwa setiap proses belajar adalah langkah menuju masa depan yang lebih baik.
-      </p>
-      <div class="actions">
-        <a class="button primary" href="about.html">Tentang Saya <span aria-hidden="true">→</span></a>
-        <a class="button secondary" href="contact.html">Hubungi Saya</a>
-      </div>
-    </section>
+  <main class="page home-page">
+    <div class="home-content">
+      <section class="container-perkenalan">
+        <p class="eyebrow" id="greeting">SELAMAT DATANG</p>
+        <h1>Hi, I'm <span class="highlight-name">Irpan</span></h1>
+        <p class="h3-navbar1">I'm a student at IAHN University</p>
+        <p class="intro">
+          Saya memiliki semangat tinggi dalam mempelajari teknologi dan terus berkontribusi dalam dunia digital yang terus berkembang. Saya percaya bahwa setiap proses belajar adalah langkah menuju masa depan yang lebih baik.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="about.html">Tentang Saya <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="contact.html">Hubungi Saya</a>
+        </div>
+      </section>
 
-    <div class="container-img">
-      <div class="photo-frame">
-        <div class="photo-placeholder" aria-hidden="true">I</div>
-        <img src="Irpan.png" alt="Foto Irpan" class="img-content">
+      <div class="container-img">
+        <div class="photo-frame">
+          <div class="photo-placeholder" aria-hidden="true">I</div>
+          <img src="Irpan.png" alt="Foto Irpan" class="img-content">
+        </div>
       </div>
     </div>
+
+    <section class="spotify-card" data-reveal aria-label="Podcast dan lagu favorit di Spotify">
+      <div class="spotify-header">
+        <div class="spotify-label">
+          <span class="spotify-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424a.623.623 0 0 1-.857.207c-2.348-1.435-5.304-1.76-8.785-.964a.622.622 0 1 1-.277-1.215c3.809-.87 7.076-.496 9.712 1.115a.623.623 0 0 1 .207.857zm1.223-2.722a.78.78 0 0 1-1.072.257c-2.687-1.652-6.785-2.131-9.965-1.166a.78.78 0 0 1-.973-.519.781.781 0 0 1 .519-.972c3.632-1.102 8.147-.568 11.234 1.328a.78.78 0 0 1 .257 1.072zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71a.937.937 0 1 1-.543-1.794c3.532-1.072 9.404-.865 13.115 1.338a.937.937 0 0 1-.955 1.613z"/>
+            </svg>
+          </span>
+          <div class="spotify-meta">
+            <span class="spotify-eyebrow" id="spotify-eyebrow">SPOTIFY PODCAST</span>
+            <h2 class="spotify-title" id="spotify-title">Rekomendasi Dengar</h2>
+          </div>
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </div>
+
+        <a class="spotify-open" id="spotify-open" href="https://open.spotify.com/show/5yrdpRPrqiEcjrptBwIUYL?si=188e035fc9c0481d" target="_blank" rel="noopener noreferrer">
+          Buka di Spotify <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Tambah lagu/podcast baru: cukup salin 1 <button class="spotify-tab"> di bawah -->
+      <div class="spotify-tabs" role="group" aria-label="Pilih podcast atau lagu Spotify">
+        <button
+          class="spotify-tab active"
+          type="button"
+          aria-pressed="true"
+          data-embed="https://open.spotify.com/embed/show/5yrdpRPrqiEcjrptBwIUYL?utm_source=generator&amp;theme=0"
+          data-url="https://open.spotify.com/show/5yrdpRPrqiEcjrptBwIUYL?si=188e035fc9c0481d"
+          data-eyebrow="SPOTIFY PODCAST"
+          data-title="Rekomendasi Dengar"
+          data-frame-title="Podcast Favorit di Spotify"
+        >Podcast</button>
+
+        <button
+          class="spotify-tab"
+          type="button"
+          aria-pressed="false"
+          data-embed="https://open.spotify.com/embed/track/5IJ1XPg1t3IAfhxfLRSuA9?utm_source=generator&amp;theme=0"
+          data-url="https://open.spotify.com/track/5IJ1XPg1t3IAfhxfLRSuA9?si=97ddbe05bd4e4225"
+          data-eyebrow="SPOTIFY TRACK"
+          data-title="Lagu Favorit"
+          data-frame-title="Lagu Favorit di Spotify"
+        >Lagu</button>
+      </div>
+
+      <div class="spotify-frame" id="spotify-frame">
+        <iframe
+          id="spotify-embed"
+          src="https://open.spotify.com/embed/show/5yrdpRPrqiEcjrptBwIUYL?utm_source=generator&amp;theme=0"
+          width="100%"
+          height="152"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Podcast Favorit di Spotify"
+        ></iframe>
+      </div>
+    </section>
   </main>
 
   <footer>© <span class="current-year">2026</span> Irpan · Biodata Pribadi</footer>

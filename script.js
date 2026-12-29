@@ -370,6 +370,44 @@ document.addEventListener("DOMContentLoaded", () => {
         el.textContent = currentYear;
     });
 
+    // 6c. Tab Switcher kartu Spotify (Podcast / Lagu / Tambahan)
+    const spotifyTabs = document.querySelectorAll(".spotify-tab");
+    const spotifyEmbed = document.getElementById("spotify-embed");
+    const spotifyFrame = document.getElementById("spotify-frame");
+    const spotifyOpen = document.getElementById("spotify-open");
+    const spotifyEyebrow = document.getElementById("spotify-eyebrow");
+    const spotifyTitle = document.getElementById("spotify-title");
+
+    if (spotifyTabs.length > 0 && spotifyEmbed) {
+        spotifyEmbed.addEventListener("load", () => {
+            spotifyFrame?.classList.remove("switching");
+        });
+
+        spotifyTabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                if (tab.classList.contains("active")) return;
+
+                spotifyTabs.forEach(item => {
+                    const isActive = item === tab;
+                    item.classList.toggle("active", isActive);
+                    item.setAttribute("aria-pressed", String(isActive));
+                });
+
+                const { embed, url, eyebrow, title, frameTitle } = tab.dataset;
+                if (spotifyEyebrow && eyebrow) spotifyEyebrow.textContent = eyebrow;
+                if (spotifyTitle && title) spotifyTitle.textContent = title;
+                if (spotifyOpen && url) spotifyOpen.href = url;
+                if (embed) {
+                    spotifyFrame?.classList.add("switching");
+                    spotifyEmbed.title = frameTitle || "Player Spotify";
+                    spotifyEmbed.src = embed;
+                    // Fallback jika event load tidak terpicu cepat
+                    setTimeout(() => spotifyFrame?.classList.remove("switching"), 900);
+                }
+            });
+        });
+    }
+
     // 7. Efek angkat saat disentuh, diklik, atau diaktifkan lewat keyboard
     const liftTimers = new WeakMap();
     const liftTargets = ".hamburger, .theme-toggle, .button, .skills li, .ul-navbar a";
