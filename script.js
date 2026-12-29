@@ -453,4 +453,11 @@ document.addEventListener("DOMContentLoaded", () => {
             event.target.classList.remove("contact-wave");
         }
     });
+
+    // 8. Registrasi Service Worker agar web bisa di-install sebagai aplikasi (PWA)
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+    }
 });
