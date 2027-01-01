@@ -1,4 +1,4 @@
-const CACHE_NAME = "irpan-biodata-v14";
+const CACHE_NAME = "irpan-biodata-v15";
 const PRECACHE_ASSETS = [
     "./",
     "./index.html",
@@ -20,9 +20,9 @@ const PRECACHE_ASSETS = [
     "./sertifikat-diklat.jpg",
     "./sertifikat-dialog.jpg",
     "./sertifikat-pkkmb.jpg",
-    "./icon-192.png",
-    "./icon-512.png",
-    "./icon-maskable-512.png"
+    "./icon-192.png?v=3",
+    "./icon-512.png?v=3",
+    "./icon-maskable-512.png?v=3"
 ];
 
 self.addEventListener("install", event => {
