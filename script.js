@@ -243,47 +243,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const photoContainer = document.querySelector(".container-img");
     const photoFrame = document.querySelector(".photo-frame");
-    const scorpio3d = document.querySelector(".scorpio-3d");
+    const scorpioWrap = document.querySelector(".scorpio-wrap");
     let glowTimer;
 
     if (photoContainer && photoFrame) {
         let tiltRaf = null;
         let tiltHoldTimer = null;
+        let pointerActive = false;
+        let gyroListening = false;
         const MAX_TILT = 15; // derajat kemiringan 3D
 
-        const applyTilt = (rotateX, rotateY, xPct, yPct) => {
+        const applyTilt = (rotateX, rotateY, xPct, yPct, lit = true) => {
             if (tiltRaf) cancelAnimationFrame(tiltRaf);
             tiltRaf = requestAnimationFrame(() => {
                 photoFrame.classList.add("tilting");
-                photoContainer.classList.add("photo-lit");
+                if (lit) photoContainer.classList.add("photo-lit");
                 photoFrame.style.setProperty("--mx", `${(xPct * 100).toFixed(1)}%`);
                 photoFrame.style.setProperty("--my", `${(yPct * 100).toFixed(1)}%`);
                 photoFrame.style.transform =
                     `perspective(850px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.04, 1.04, 1.04)`;
-                // Efek paralaks 3D halus pada kalajengking di belakang bingkai
-                if (scorpio3d) {
-                    const tx = (xPct - 0.5) * -18;
-                    const ty = (yPct - 0.5) * -14;
-                    scorpio3d.classList.add("tilting");
-                    scorpio3d.style.transform =
-                        `perspective(950px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateX(${(rotateX * 0.55).toFixed(2)}deg) rotateY(${(rotateY * 0.55).toFixed(2)}deg) scale(1.045)`;
+                // Efek paralaks 4D & pantulan cahaya metalik pada kalajengking di belakang bingkai
+                if (scorpioWrap) {
+                    const tx = (xPct - 0.5) * -22;
+                    const ty = (yPct - 0.5) * -16;
+                    scorpioWrap.classList.add("tilting");
+                    scorpioWrap.style.setProperty("--sx", `${((1 - xPct) * 100).toFixed(1)}%`);
+                    scorpioWrap.style.setProperty("--sy", `${((1 - yPct) * 100).toFixed(1)}%`);
+                    scorpioWrap.style.transform =
+                        `perspective(950px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotateX(${(rotateX * 0.6).toFixed(2)}deg) rotateY(${(rotateY * 0.6).toFixed(2)}deg) scale(1.05)`;
                 }
             });
         };
 
         const resetTilt = () => {
+            pointerActive = false;
             clearTimeout(tiltHoldTimer);
             if (tiltRaf) cancelAnimationFrame(tiltRaf);
             photoFrame.classList.remove("tilting");
             photoContainer.classList.remove("photo-lit");
             photoFrame.style.transform = "";
-            if (scorpio3d) {
-                scorpio3d.classList.remove("tilting");
-                scorpio3d.style.transform = "";
+            if (scorpioWrap) {
+                scorpioWrap.classList.remove("tilting");
+                scorpioWrap.style.transform = "";
             }
         };
 
         const handleTiltPoint = (clientX, clientY, holdAfter = false) => {
+            pointerActive = true;
             const rect = photoFrame.getBoundingClientRect();
             const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
             const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
@@ -296,13 +302,46 @@ document.addEventListener("DOMContentLoaded", () => {
                 rotateY = -9;
             }
 
-            applyTilt(rotateX, rotateY, x, y);
+            applyTilt(rotateX, rotateY, x, y, true);
 
             if (holdAfter) {
                 clearTimeout(tiltHoldTimer);
                 tiltHoldTimer = setTimeout(resetTilt, 550);
             }
         };
+
+        // Sensor miring HP (Gyroscope 4D): otomatis aktif di Android, izin saat sentuhan pertama di iOS
+        const handleOrientation = event => {
+            if (pointerActive || event.gamma === null || event.beta === null) return;
+            const gamma = Math.max(-28, Math.min(28, event.gamma));
+            const beta = Math.max(-28, Math.min(28, event.beta - 42));
+            const xPct = 0.5 + gamma / 56;
+            const yPct = 0.5 + beta / 56;
+            const rotY = (gamma / 28) * 10;
+            const rotX = (-beta / 28) * 8;
+            applyTilt(rotX, rotY, xPct, yPct, false);
+        };
+
+        const startGyro = () => {
+            if (gyroListening || motion.matches || !("DeviceOrientationEvent" in window)) return;
+            if (typeof DeviceOrientationEvent.requestPermission === "function") {
+                DeviceOrientationEvent.requestPermission()
+                    .then(state => {
+                        if (state === "granted" && !gyroListening) {
+                            gyroListening = true;
+                            window.addEventListener("deviceorientation", handleOrientation, { passive: true });
+                        }
+                    })
+                    .catch(() => {});
+            } else {
+                gyroListening = true;
+                window.addEventListener("deviceorientation", handleOrientation, { passive: true });
+            }
+        };
+
+        if ("DeviceOrientationEvent" in window && typeof DeviceOrientationEvent.requestPermission !== "function" && !motion.matches) {
+            startGyro();
+        }
 
         photoFrame.addEventListener("pointermove", event => {
             if (event.pointerType === "mouse" || event.buttons > 0) {
@@ -313,17 +352,20 @@ document.addEventListener("DOMContentLoaded", () => {
         photoFrame.addEventListener("pointerleave", resetTilt);
         photoFrame.addEventListener("pointercancel", resetTilt);
         photoFrame.addEventListener("pointerdown", event => {
+            startGyro();
             clearTimeout(glowTimer);
             photoContainer.classList.add("photo-glow");
             glowTimer = setTimeout(() => photoContainer.classList.remove("photo-glow"), 700);
             handleTiltPoint(event.clientX, event.clientY, true);
         });
-        // Fallback mouse klasik jika browser tertentu tidak memicu pointermove dengan baik
-        photoFrame.addEventListener("mousemove", event => {
-            clearTimeout(tiltHoldTimer);
-            handleTiltPoint(event.clientX, event.clientY, false);
-        });
-        photoFrame.addEventListener("mouseleave", resetTilt);
+        // Gunakan event mouse hanya jika browser belum mendukung Pointer Events.
+        if (!("PointerEvent" in window)) {
+            photoFrame.addEventListener("mousemove", event => {
+                clearTimeout(tiltHoldTimer);
+                handleTiltPoint(event.clientX, event.clientY, false);
+            });
+            photoFrame.addEventListener("mouseleave", resetTilt);
+        }
     }
 
     // 4b. Latar belakang bergerak halus (sesuai tema Neumorphism)

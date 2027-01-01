@@ -1,44 +1,60 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <!-- UTF-8 mendukung huruf dan simbol. -->
   <meta charset="UTF-8">
+  <!-- Mengatur lebar halaman agar sesuai layar HP. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Ringkasan halaman untuk mesin pencari. -->
   <meta name="description" content="Tentang Irpan: perkenalan, kemampuan dasar pemrograman &amp; desain, serta riwayat pendidikan.">
+  <!-- Pengaturan tampilan saat situs dipasang sebagai aplikasi. -->
   <meta name="theme-color" content="#141820">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Irpan">
+  <!-- File pengaturan aplikasi dan ikon perangkat. -->
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- Informasi pratinjau saat tautan dibagikan. -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://irpanskom-hub.github.io/about.html">
   <meta property="og:title" content="About | Biodata Irpan">
   <meta property="og:description" content="Profil, skill dasar, riwayat pendidikan, serta karya dan proyek latihan Irpan.">
   <meta property="og:image" content="https://irpanskom-hub.github.io/Irpan.jpeg">
+  <!-- Ikon kecil pada tab browser. -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141820'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Plus Jakarta Sans,Segoe UI,Arial,sans-serif' font-size='34' font-weight='800' fill='%238fd6a4'%3EI.%3C/text%3E%3C/svg%3E">
+  <!-- Font dari Google Fonts. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <title>About | Biodata Irpan</title>
-  <script>
-    try {
-      if (localStorage.getItem("irpan-theme") === "light") {
-        document.documentElement.classList.add("light-mode");
-      }
-      const savedAccent = localStorage.getItem("irpan-accent");
-      if (savedAccent && ["sage", "ocean", "amber"].includes(savedAccent)) {
-        document.documentElement.dataset.accent = savedAccent;
-      }
-    } catch {}
-  </script>
+  <!-- Membaca tema tersimpan sebelum halaman tampil. -->
+  <script src="theme-init.js"></script>
+  <!-- CSS untuk tampilan halaman. -->
   <link rel="stylesheet" href="style.css">
+  <!-- CSS ikon kemampuan dan tombol. -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- JavaScript untuk menu, tema, dan pratinjau sertifikat. -->
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- Navigasi utama. -->
   <header class="container-navbar">
-    <a class="brand" href="index.html" aria-label="Scorpio."><img src="scorpio-3d.webp" width="54" height="71" alt="" class="brand-scorpio" aria-hidden="true"><span class="brand-word" aria-hidden="true"><span class="brand-char" style="--i:0">S</span><span class="brand-char" style="--i:1">c</span><span class="brand-char" style="--i:2">o</span><span class="brand-char" style="--i:3">r</span><span class="brand-char" style="--i:4">p</span><span class="brand-char" style="--i:5">i</span><span class="brand-char" style="--i:6">o</span></span><span class="brand-dot" aria-hidden="true">.</span></a>
+    <a class="brand" href="index.html" aria-label="Scorpio.">
+      <img src="scorpio-3d.webp" width="54" height="71" alt="" class="brand-scorpio" aria-hidden="true">
+      <span class="brand-word" aria-hidden="true">
+        <span class="brand-char" style="--i:0">S</span>
+        <span class="brand-char" style="--i:1">c</span>
+        <span class="brand-char" style="--i:2">o</span>
+        <span class="brand-char" style="--i:3">r</span>
+        <span class="brand-char" style="--i:4">p</span>
+        <span class="brand-char" style="--i:5">i</span>
+        <span class="brand-char" style="--i:6">o</span>
+      </span>
+      <span class="brand-dot" aria-hidden="true">.</span>
+    </a>
+    <!-- Tombol hamburger dan daftar tautan menu. -->
     <nav aria-label="Navigasi utama">
       <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu" aria-controls="ul-navbar" aria-expanded="false">
         <span></span>
@@ -51,13 +67,16 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
+    <!-- Tombol untuk mengganti tema terang atau gelap. -->
     <button class="theme-toggle" type="button" aria-label="Aktifkan mode terang">☀</button>
   </header>
 
+  <!-- Isi utama halaman About. -->
   <main class="page about-page">
     <p class="eyebrow">PROFIL</p>
     <h1>About <span class="highlight-name">Me</span></h1>
 
+    <!-- Kartu perkenalan. -->
     <section class="card" data-reveal>
       <h2>Perkenalan</h2>
       <p>
@@ -65,6 +84,7 @@
       </p>
     </section>
 
+    <!-- Daftar kemampuan dan ikon. -->
     <section class="card" data-reveal>
       <h2>Skills &amp; Kemampuan</h2>
       <ul class="skills">
@@ -97,6 +117,7 @@
       </ul>
     </section>
 
+    <!-- Riwayat sekolah dan tahun. -->
     <section class="card" data-reveal>
       <h2>Riwayat Pendidikan</h2>
       <ol class="education">
@@ -148,6 +169,7 @@
       </ol>
     </section>
 
+    <!-- Daftar proyek latihan. -->
     <section class="card" data-reveal>
       <h2>Karya &amp; Proyek</h2>
       <p class="section-desc">
@@ -200,6 +222,8 @@
         </article>
       </div>
     </section>
+
+    <!-- Daftar sertifikat dengan gambar dan tautan PDF. -->
     <section class="card" data-reveal>
       <h2>Sertifikat &amp; Penghargaan</h2>
       <p class="section-desc">
@@ -207,6 +231,7 @@
       </p>
 
       <div class="cert-grid">
+        <!-- Satu article berisi satu sertifikat. data-cert digunakan oleh JavaScript untuk membuka pratinjau. -->
         <!-- 1. Webinar Nasional Widya Dharma Forum 2026 -->
         <article class="cert-card">
           <button
@@ -362,6 +387,7 @@
     </section>
   </main>
 
+  <!-- Bagian bawah halaman. Tahun diperbarui oleh JavaScript. -->
   <footer>© <span class="current-year">2026</span> Irpan · Biodata Pribadi</footer>
 </body>
 </html>

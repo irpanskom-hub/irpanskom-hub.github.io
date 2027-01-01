@@ -1,43 +1,60 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <!-- FORMAT KARAKTER DAN UKURAN LAYAR -->
+  <!-- UTF-8 mendukung huruf dan simbol. -->
   <meta charset="UTF-8">
+  <!-- Menyesuaikan lebar halaman dengan layar perangkat. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Ringkasan halaman untuk mesin pencari. -->
   <meta name="description" content="Hubungi Irpan melalui WhatsApp, Facebook, Instagram, atau Email.">
+  <!-- Pengaturan tampilan saat situs dipasang sebagai aplikasi. -->
   <meta name="theme-color" content="#141820">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Irpan">
+  <!-- Pengaturan aplikasi dan ikon perangkat. -->
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- Informasi pratinjau saat tautan dibagikan. -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://irpanskom-hub.github.io/contact.html">
   <meta property="og:title" content="Contact | Biodata Irpan">
   <meta property="og:description" content="Hubungi Irpan melalui WhatsApp, Facebook, Instagram, Email, atau kirim pesan langsung.">
   <meta property="og:image" content="https://irpanskom-hub.github.io/Irpan.jpeg">
+  <!-- Ikon pada tab browser. -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23141820'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Plus Jakarta Sans,Segoe UI,Arial,sans-serif' font-size='34' font-weight='800' fill='%238fd6a4'%3EI.%3C/text%3E%3C/svg%3E">
+  <!-- Font dari Google Fonts. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <title>Contact | Biodata Irpan</title>
-  <script>
-    try {
-      if (localStorage.getItem("irpan-theme") === "light") {
-        document.documentElement.classList.add("light-mode");
-      }
-      const savedAccent = localStorage.getItem("irpan-accent");
-      if (savedAccent && ["sage", "ocean", "amber"].includes(savedAccent)) {
-        document.documentElement.dataset.accent = savedAccent;
-      }
-    } catch {}
-  </script>
+  <!-- Membaca tema tersimpan sebelum halaman tampil. -->
+  <script src="theme-init.js"></script>
+  <!-- CSS mengatur tampilan halaman. -->
   <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome menyediakan ikon tombol. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- JavaScript mengatur menu, tema, dan form WhatsApp. -->
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- ================= NAVIGASI UTAMA ================= -->
   <header class="container-navbar">
-    <a class="brand" href="index.html" aria-label="Scorpio."><img src="scorpio-3d.webp" width="54" height="71" alt="" class="brand-scorpio" aria-hidden="true"><span class="brand-word" aria-hidden="true"><span class="brand-char" style="--i:0">S</span><span class="brand-char" style="--i:1">c</span><span class="brand-char" style="--i:2">o</span><span class="brand-char" style="--i:3">r</span><span class="brand-char" style="--i:4">p</span><span class="brand-char" style="--i:5">i</span><span class="brand-char" style="--i:6">o</span></span><span class="brand-dot" aria-hidden="true">.</span></a>
+    <a class="brand" href="index.html" aria-label="Scorpio.">
+      <img src="scorpio-3d.webp" width="54" height="71" alt="" class="brand-scorpio" aria-hidden="true">
+      <span class="brand-word" aria-hidden="true">
+        <span class="brand-char" style="--i:0">S</span>
+        <span class="brand-char" style="--i:1">c</span>
+        <span class="brand-char" style="--i:2">o</span>
+        <span class="brand-char" style="--i:3">r</span>
+        <span class="brand-char" style="--i:4">p</span>
+        <span class="brand-char" style="--i:5">i</span>
+        <span class="brand-char" style="--i:6">o</span>
+      </span>
+      <span class="brand-dot" aria-hidden="true">.</span>
+    </a>
+    <!-- Menu halaman dan tombol hamburger untuk HP. -->
     <nav aria-label="Navigasi utama">
       <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu" aria-controls="ul-navbar" aria-expanded="false">
         <span></span>
@@ -50,18 +67,22 @@
         <li><a href="contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
+    <!-- Mengganti tema terang atau gelap. -->
     <button class="theme-toggle" type="button" aria-label="Aktifkan mode terang">☀</button>
   </header>
 
+  <!-- ================= HALAMAN KONTAK ================= -->
   <main class="page contact">
     <p class="eyebrow">KONTAK</p>
     <h1>Yuk, <span class="highlight-name">ngobrol bareng!</span></h1>
 
+    <!-- ================= TAUTAN KONTAK ================= -->
     <section class="card" data-reveal>
       <p>
         Saya selalu terbuka untuk menyapa, berdiskusi mengenai teknologi, berbagi ide kreatif, maupun menjalin kolaborasi yang positif. Silakan hubungi saya melalui kontak berikut.
       </p>
 
+      <!-- Tombol membuka masing-masing layanan di tab baru. -->
       <div class="actions">
         <a class="button secondary" href="https://wa.me/6282250833018" target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
@@ -85,25 +106,31 @@
       </div>
     </section>
 
+    <!-- ================= FORM WHATSAPP ================= -->
     <section class="card" data-reveal>
       <h2>Kirim Pesan ke WhatsApp</h2>
       <p class="section-desc">
         Tulis nama dan pesanmu di bawah ini. Saat dikirim, WhatsApp akan terbuka otomatis dengan pesan yang sudah rapi.
       </p>
 
+      <!-- JavaScript membaca nama dan pesan saat form dikirim. -->
       <form class="wa-form" id="wa-form" novalidate>
+        <!-- Kolom nama pengirim. -->
         <div class="form-group">
           <label for="sender-name">Nama</label>
           <input class="neu-input" id="sender-name" name="name" type="text" placeholder="Contoh: Budi" autocomplete="name" required>
         </div>
 
+        <!-- Kolom isi pesan. -->
         <div class="form-group">
           <label for="sender-message">Pesan</label>
           <textarea class="neu-input" id="sender-message" name="message" rows="4" placeholder="Halo Irpan, saya ingin bertanya atau berdiskusi tentang..." required></textarea>
         </div>
 
+        <!-- Tempat menampilkan pesan status form. -->
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 
+        <!-- Membuka WhatsApp dengan pesan yang sudah diisi. -->
         <button class="button primary wa-submit" type="submit">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
           Kirim via WhatsApp
@@ -112,6 +139,7 @@
     </section>
   </main>
 
+  <!-- Bagian bawah halaman dan tahun otomatis. -->
   <footer>© <span class="current-year">2026</span> Irpan · Biodata Pribadi</footer>
 </body>
 </html>

@@ -20,17 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <title>Home | Biodata Irpan</title>
-  <script>
-    try {
-      if (localStorage.getItem("irpan-theme") === "light") {
-        document.documentElement.classList.add("light-mode");
-      }
-      const savedAccent = localStorage.getItem("irpan-accent");
-      if (savedAccent && ["sage", "ocean", "amber"].includes(savedAccent)) {
-        document.documentElement.dataset.accent = savedAccent;
-      }
-    } catch {}
-  </script>
+  <script src="theme-init.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -68,17 +58,35 @@
       </section>
 
       <div class="container-img">
-        <!-- Cincin energi tipis berputar + Kalajengking 3D obsidian metalik di belakang bingkai -->
+        <!-- Efek 4D Kalajengking HD: cincin orbit 3D, kilau metalik, & partikel halus di belakang bingkai -->
         <div class="scorpio-stage" aria-hidden="true">
           <div class="scorpio-ring"></div>
-          <img
-            src="scorpio-3d.webp"
-            width="640"
-            height="847"
-            alt=""
-            class="scorpio-3d"
-            decoding="async"
-          >
+          <div class="scorpio-ring-2"></div>
+          <div class="scorpio-sparks">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="scorpio-wrap">
+            <!-- Bagian badan + 8 kaki (bernapas halus) -->
+            <div class="scorpio-part scorpio-body">
+              <img src="scorpio-3d.webp" width="738" height="977" alt="" class="scorpio-3d" decoding="async">
+              <div class="scorpio-sheen"></div>
+            </div>
+            <!-- Capit & lengan kiri (bergerak dari sendi siku) -->
+            <div class="scorpio-part scorpio-arm-l">
+              <img src="scorpio-3d.webp" width="738" height="977" alt="" class="scorpio-3d" decoding="async">
+              <div class="scorpio-sheen"></div>
+            </div>
+            <!-- Capit & lengan kanan (bergerak dari sendi siku) -->
+            <div class="scorpio-part scorpio-arm-r">
+              <img src="scorpio-3d.webp" width="738" height="977" alt="" class="scorpio-3d" decoding="async">
+              <div class="scorpio-sheen"></div>
+            </div>
+            <!-- Ekor & sengat beracun (mengayun hidup + kilau ujung sengat) -->
+            <div class="scorpio-part scorpio-tail">
+              <img src="scorpio-3d.webp" width="738" height="977" alt="" class="scorpio-3d" decoding="async">
+              <div class="scorpio-sheen"></div>
+            </div>
+          </div>
         </div>
 
         <div class="photo-frame">
